@@ -34,7 +34,7 @@ words + bigrams -> embeddings -> mean -> linear -> softmax -> class
 | Dataset | Paper (Table 1) | Our result | Gap | Explained by |
 |---|---|---|---|---|
 | AG News, h=10 | 91.5 | 91.4 | -0.1 | Within tolerance |
-| AG News, h=10 + bigrams | 92.5 | 91.6 | -0.9 | Likely: tokeniser, fewer buckets, no LR tuning |
+| AG News, h=10 + bigrams | 92.5 | 91.6 | -0.9 | Fewer buckets (see ablations); possibly tokeniser, no LR tuning |
 
 ## 6. What the paper does NOT tell us (assumptions we made)
 - Tokenisation: lower-case, split on letters and digits
@@ -48,3 +48,11 @@ words + bigrams -> embeddings -> mean -> linear -> softmax -> class
 - Baseline we must beat: TF-IDF (unigrams + bigrams) + logistic regression
 - Metric the customer cares about (and why): macro-F1 and per-queue recall, so small queues are not ignored
 - Risks (class imbalance, language, label noise): imbalance, overlapping queues, duplicate tickets, non-English text
+
+## Ablations (AG News, bigrams, one change per run)
+| Change | Accuracy | vs base (91.61) |
+|---|---|---|
+| buckets 200k -> 2M | 92.12 | +0.51 |
+| lr 0.5 -> 0.1 | 91.92 | +0.31 |
+| dim 10 -> 50 | 91.63 | +0.02 |
+| epochs 5 -> 10 | 91.38 | -0.23 |
