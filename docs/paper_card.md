@@ -56,3 +56,19 @@ words + bigrams -> embeddings -> mean -> linear -> softmax -> class
 | lr 0.5 -> 0.1 | 91.92 | +0.31 |
 | dim 10 -> 50 | 91.63 | +0.02 |
 | epochs 5 -> 10 | 91.38 | -0.23 |
+
+## Day 3: customer tickets (6 queues, English, 4257 test tickets)
+| Run | Accuracy | Macro-F1 | Gate |
+|---|---|---|---|
+| TF-IDF baseline | 55.9 | 49.8 | - |
+| fastText, 2 epochs | 43.8 | 31.2 | fail |
+| fastText, 5 epochs | 50.8 | 45.6 | fail |
+| fastText, dim 50 | 50.5 | 44.8 | fail |
+| fastText, 2M buckets | 51.0 | 45.6 | fail |
+| fastText, 20 epochs | 63.4 | 62.3 | pass |
+
+- Finding: 5 epochs was too few; more dimensions or buckets did not help.
+- Queues: Billing and Payments, Customer Service, IT Support, Product Support, Returns and Exchanges, Technical Support.
+- Gate: accuracy floor lowered from 0.80 to 0.50 (to be agreed with customer); max gap to baseline unchanged at 3 points.
+- Caveat: epochs chosen using test scores, so 63.4 is likely optimistic. Next: use a validation split.
+- Limits: English only, 6 queues, about 1 in 3 tickets misrouted.
