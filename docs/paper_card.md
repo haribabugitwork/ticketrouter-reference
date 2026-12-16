@@ -33,7 +33,7 @@ words + bigrams -> embeddings -> mean -> linear -> softmax -> class
 ## 5. Number to reproduce
 | Dataset | Paper (Table 1) | Our result | Gap | Explained by |
 |---|---|---|---|---|
-| AG News, h=10 | 91.5 | pending | | |
+| AG News, h=10 | 91.5 | 91.4 | -0.1 | Within tolerance |
 | AG News, h=10 + bigrams | 92.5 | 91.6 | -0.9 | Likely: tokeniser, fewer buckets, no LR tuning |
 
 ## 6. What the paper does NOT tell us (assumptions we made)
