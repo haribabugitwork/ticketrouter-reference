@@ -2,7 +2,7 @@
 # and running `dvc repro` re-runs only the stages that depend on it.
 
 data:
-  source: sample        # sample | tickets | ag_news
+  source: ag_news        # sample | tickets | ag_news
   top_queues: 6         # tickets only: keep the N most frequent queues
   language: en          # tickets only
   test_size: 0.2
