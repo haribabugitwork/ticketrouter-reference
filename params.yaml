@@ -9,7 +9,7 @@ data:
   seed: 42
 
 features:
-  ngrams: 2             # 1 = bag of words, 2 = add bigrams (paper section 2.2)
+  ngrams: 1             # 1 = bag of words, 2 = add bigrams (paper section 2.2)
   min_count: 2          # drop words seen fewer times than this
   buckets: 200000       # hashing buckets for bigrams (paper uses 10M)
 
