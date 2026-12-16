@@ -1,10 +1,12 @@
-              precision    recall  f1-score   support
+                       precision    recall  f1-score   support
 
-    Business      0.886     0.885     0.886      1900
-    Sci/Tech      0.895     0.894     0.894      1900
-      Sports      0.958     0.972     0.965      1900
-       World      0.924     0.913     0.918      1900
+ Billing and Payments      0.838     0.810     0.824       484
+     Customer Service      0.570     0.553     0.561       714
+           IT Support      0.605     0.566     0.585       567
+      Product Support      0.562     0.571     0.567       886
+Returns and Exchanges      0.612     0.444     0.515       234
+    Technical Support      0.656     0.715     0.684      1372
 
-    accuracy                          0.916      7600
-   macro avg      0.916     0.916     0.916      7600
-weighted avg      0.916     0.916     0.916      7600
+             accuracy                          0.634      4257
+            macro avg      0.640     0.610     0.623      4257
+         weighted avg      0.633     0.634     0.632      4257

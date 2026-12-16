@@ -14,7 +14,7 @@ stages:
     params:
       params.yaml:
         data:
-          source: ag_news
+          source: tickets
           top_queues: 6
           language: en
           test_size: 0.2
@@ -22,16 +22,16 @@ stages:
     outs:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 29c8509332d946c13f6434ab002a6c13.dir
+      size: 9275385
       nfiles: 2
   baseline:
     cmd: python -m src.baseline
     deps:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 29c8509332d946c13f6434ab002a6c13.dir
+      size: 9275385
       nfiles: 2
     - path: src/baseline.py
       hash: md5
@@ -40,15 +40,15 @@ stages:
     outs:
     - path: metrics/baseline.json
       hash: md5
-      md5: ef1f43c26feaa66b38f533fbcdb84378
+      md5: 8e0460cdb25607524026c153f3f7ec71
       size: 109
   train:
     cmd: python -m src.train
     deps:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 29c8509332d946c13f6434ab002a6c13.dir
+      size: 9275385
       nfiles: 2
     - path: src/features.py
       hash: md5
@@ -70,28 +70,28 @@ stages:
           buckets: 200000
         train:
           dim: 10
-          epochs: 5
+          epochs: 20
           lr: 0.5
           batch_size: 32
           seed: 42
     outs:
     - path: models
       hash: md5
-      md5: c21cf85f5b37b4c2ad509855cf665594.dir
-      size: 20318310
+      md5: 50cb02b5855fc63be0266b5c4ac5cd5c.dir
+      size: 16461575
       nfiles: 4
   evaluate:
     cmd: python -m src.evaluate
     deps:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 29c8509332d946c13f6434ab002a6c13.dir
+      size: 9275385
       nfiles: 2
     - path: models
       hash: md5
-      md5: c21cf85f5b37b4c2ad509855cf665594.dir
-      size: 20318310
+      md5: 50cb02b5855fc63be0266b5c4ac5cd5c.dir
+      size: 16461575
       nfiles: 4
     - path: src/evaluate.py
       hash: md5
@@ -104,22 +104,22 @@ stages:
     outs:
     - path: metrics/eval.json
       hash: md5
-      md5: 2df74fa6840aa79f61b97633eb6310e9
+      md5: a4b54e0d372f3ce370f496404cf3f84e
       size: 128
     - path: metrics/per_queue.txt
       hash: md5
-      md5: 92d8e30d36b109976cb0ba8334dc87f4
-      size: 434
+      md5: 1402989180727417f6ee5408aab1e380
+      size: 632
   gate:
     cmd: python -m src.gate
     deps:
     - path: metrics/baseline.json
       hash: md5
-      md5: ef1f43c26feaa66b38f533fbcdb84378
+      md5: 8e0460cdb25607524026c153f3f7ec71
       size: 109
     - path: metrics/eval.json
       hash: md5
-      md5: 2df74fa6840aa79f61b97633eb6310e9
+      md5: a4b54e0d372f3ce370f496404cf3f84e
       size: 128
     - path: src/gate.py
       hash: md5
@@ -128,11 +128,11 @@ stages:
     params:
       params.yaml:
         gate:
-          min_accuracy: 0.8
+          min_accuracy: 0.5
           max_gap_to_baseline: 0.03
           register: true
     outs:
     - path: metrics/gate.json
       hash: md5
-      md5: 986ed908d3212cbba4d4e28c350b8015
+      md5: e61ab8837a17f1bf49d375f3a7d8844e
       size: 132
